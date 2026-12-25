@@ -74,64 +74,6 @@ class ExampleWorkflowTests(unittest.TestCase):
         self.assertEqual(vhs_clip["widgets_values_named"]["filename_prefix"], "H3_branch_shot")
 
 
-class EP3RegressionWorkflowTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        path = WORKFLOW.parent / "MiniMaxH3_BranchDirector_EP3_G01-G03_TEST.json"
-        cls.data = json.loads(path.read_text())
-        cls.nodes = {n["id"]: n for n in cls.data["nodes"]}
-        cls.links = {l[0]: l for l in cls.data["links"]}
-
-    def test_links_are_consistent(self):
-        for lid, (_, src, src_slot, dst, dst_slot, _type) in self.links.items():
-            with self.subTest(link=lid):
-                sn, dn = self.nodes[src], self.nodes[dst]
-                self.assertIn(lid, sn["outputs"][src_slot].get("links") or [])
-                self.assertEqual(dn["inputs"][dst_slot].get("link"), lid)
-
-    def test_old_three_segment_plan_is_preserved(self):
-        planner = self.nodes[11]
-        timeline = json.loads(planner["widgets_values"][3])
-        config = timeline["segmentConfig"]
-        self.assertEqual(config["count"], 3)
-        self.assertEqual(config["activeIndex"], 0)
-        self.assertTrue(timeline["secondPass"])
-        self.assertEqual(timeline["secondPassHighSteps"], 2)
-        self.assertEqual(
-            [(s["startFrame"], s["endFrame"]) for s in config["segments"]],
-            [(0, 209), (187, 362), (340, 549)],
-        )
-        # 22-frame overlaps at 24fps = 0.917s; prompts 2 and 3 already describe carry.
-        for index in (1, 2):
-            prompt = config["segments"][index]["prompt"]
-            self.assertIn("continues from the preceding segment", prompt)
-            self.assertIn("carried opening 0.917 seconds", prompt)
-            self.assertIn("At 00:00.917", prompt)
-        self.assertEqual(
-            [s["prompt"].startswith("subject_definitions:") for s in config["segments"]],
-            [True, True, True],
-        )
-
-    def test_old_model_seed_and_overlap_are_preserved(self):
-        self.assertEqual(
-            self.nodes[1]["widgets_values"][0],
-            "Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8_convrot.safetensors",
-        )
-        self.assertEqual(
-            self.nodes[2]["widgets_values"][0],
-            "qwen3vl_32b_heretic_minimax_h3_nvfp4.safetensors",
-        )
-        self.assertEqual(self.nodes[17]["widgets_values"], ["simple", 8, 1])
-        self.assertEqual(self.nodes[13]["widgets_values"], ["euler"])
-        self.assertEqual(self.nodes[61].get("mode"), 4)  # kept bypassed as in old file
-        self.assertEqual(
-            self.nodes[500]["widgets_values"],
-            [361898023549, "fixed", 22, True, "match", ""],
-        )
-        self.assertEqual(self.nodes[368]["widgets_values"][0], "EP3_G01_G03_Unified_TEST")
-        self.assertEqual(self.nodes[376]["widgets_values"][0], "EP3_G01_G03_Unified_TEST")
-
-
 class ShotPlannerWorkflowTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -174,6 +116,7 @@ class ShotPlannerWorkflowTests(unittest.TestCase):
         self.assertNotEqual(shots[1]["prompt"], shots[2]["prompt"])
 
     def test_planner_bridge_tagger_are_wired(self):
+        self.assertNotIn(61, self.nodes)  # no bypassed KJNodes dependency in public examples
         planner_plan_link = self.links[self.nodes[500]["inputs"][4]["link"]]
         self.assertEqual((planner_plan_link[1], planner_plan_link[2]), (10, 0))
         tagger = self.nodes[501]
@@ -189,6 +132,11 @@ class ShotPlannerWorkflowTests(unittest.TestCase):
         self.assertEqual(self.nodes[500]["widgets_values"], [361898023549, "fixed", 22, True, "match", ""])
         self.assertEqual(self.nodes[368]["widgets_values"][0], "EP3_ShotPlanner_TEST")
         self.assertEqual(self.nodes[376]["widgets_values"][0], "EP3_ShotPlanner_TEST")
+
+    def test_old_ep3_regression_example_is_not_shipped(self):
+        self.assertFalse(
+            (WORKFLOW.parent / "MiniMaxH3_BranchDirector_EP3_G01-G03_TEST.json").exists()
+        )
 
 
 class ShotPlannerMVPWorkflowTests(unittest.TestCase):

@@ -9,6 +9,22 @@
 | :--- | :--- |
 | `MiniMax H3 Branch Shot Sampler (Director x Clip Bin)` | 一次生成 Material Planner 選定的一個鏡頭：自動編碼素材、讀取 Tree Picker 選定的父段 latent、呼叫 Director 的續接與取樣路徑（Tela／SelfLift 二採），並回傳可直接交給 ContextDecode／ClipBin Saver 的 sampled latent |
 
+## 必要前置節點（Required）
+
+DirectorBridge 本身只是橋接層，**不能單獨運作**，安裝前必須先有下面兩個插件：
+
+| 必要性 | 插件 | 本插件用到的功能 |
+| :--- | :--- | :--- |
+| **必要** | [ComfyUI-MiniMaxH3-TimelineDirector](https://github.com/Songssx/ComfyUI-MiniMaxH3-TimelineDirector) | Material Planner（BranchDirector 範例）、Plan Encoder、Drift-Control 續接、SelfLift 二採、Internal Sampler 與 Tela handoff；Bridge 直接呼叫它的 Python 內部模組 |
+| **必要** | [ComfyUI-MiniMaxH3-PrefixStream](https://github.com/knoic/ComfyUI-MiniMaxH3-PrefixStream) | Clip Bin Tree Picker／Deck、ClipBin Saver、Context AV VAE Decode、Lineage Decode 與 Clip Bin 專案管理 |
+| **範例工作流必要** | [ComfyUI-VideoHelperSuite](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite) | 範例中的 `VHS_VideoCombine` 單段 MP4 儲存與整鏈匯出；若不執行範例的 VHS 節點，Bridge 核心 Python 本身不直接 import VHS |
+
+另外需要：
+
+- ComfyUI 0.48.0+（測試環境為 0.49.0），包含原生 MiniMax H3 節點與對應模型／CLIP／VAE
+- 若要使用 **Tela 加速**：TimelineDirector 需有相容的 Linux `libtela.so`（v0.5.22）或舊 `libh3.so`；沒有時 Director 會自動回退 ComfyUI 原生取樣，Bridge 仍可運作
+- **KJNodes 不是必要**：範例工作流已不依賴 KJNodes；Shot Planner 內建解析度選擇器，不需要另接 `ResolutionSelector`
+
 ## v0.2.0 新增：獨立鏡頭企劃台（Shot Planner）
 
 - **`MiniMax H3 Shot Planner (Independent Shots)`**：不再共用一條全局時間線。左側是獨立鏡頭企劃卡，可「新增鏡頭／複製／刪除／切換」；每張卡各自保存提示詞、寬高、生成秒數、二採設定、參考圖片／音訊／影片。切到別張卡時原本的企劃不會被覆蓋；「新增鏡頭」只建立新的空白企劃，不計算與上一段的時間重疊。
@@ -95,12 +111,7 @@ chown -R "$target_owner" /mnt/user/appdata/comfyui-nvidia/basedir/custom_nodes/C
 docker restart ComfyUI-Nvidia-Docker
 ```
 
-需求：
-
-- ComfyUI 0.48.0+（實際需要原生 MiniMax H3 與 Material Planner／Plan Encoder）
-- `ComfyUI-MiniMaxH3-TimelineDirector` 已載入（Tela 加速沿用你已編譯好的 runtime；若 Tela 不符合條件，Director 會自動回退原生取樣）
-- `ComfyUI-MiniMaxH3-PrefixStream` 已載入，提供 Tree Picker、ContextDecode、ClipBin Saver、LineageDecode
-- 本插件本身沒有額外 Python 依賴
+需求與必要前置節點見上方「必要前置節點」；本插件本身沒有額外 Python 依賴。
 
 安裝後在節點搜尋 `Branch Shot Sampler`，分類是 `MiniMaxH3/DirectorBridge`。
 
@@ -118,18 +129,6 @@ docker restart ComfyUI-Nvidia-Docker
 - 已 bypass 的 Lineage Decode + VHS 整鏈匯出，由 Tree 的「🎬 僅匯出」按鈕觸發
 
 第一次測試建議先不要拖入參考影片／原音鎖定，先改 Material Planner 的提示詞，按 Queue 生成一段新鏡頭；成功後在 Tree Picker 選剛生成的鏡頭或讓 Auto/latest 接手，再生成第二段，最後按「🎬 僅匯出」檢查結果。範例省略了 `BlockSparseAttention`／`PathchSageAttentionKJ` 這類 model patch，避免它們讓 Tela 資格檢查回退；如果你要用，請先對照日誌確認是否仍走 Tela。
-
-### EP3 G01–G03 舊片回歸測試版
-
-[`example_workflows/MiniMaxH3_BranchDirector_EP3_G01-G03_TEST.json`](example_workflows/MiniMaxH3_BranchDirector_EP3_G01-G03_TEST.json)
-
-由使用者舊的 `EP3_第一部分_G01-G03_定稿_TEST.json` 轉換：完整保留 Material Planner 的三段分鏡、18 張參考圖、1 個參考音訊、三段原始提示詞、模型／CLIP／VAE、euler＋simple 8 steps、二採 true／high steps 2、舊種子與 bypass 的 Sage patch。差別只在取樣控制層：
-
-- Bridge 的 `overlap_frames=22`（舊分段的 209→187→340 幀起點，兩次重疊都是 22 幀＝0.917 秒）
-- Tree/Saver 專案改為 `EP3_G01_G03_Unified_TEST`
-- 每次手動切 Material Planner 的 active 分段：第 1 段 Independent Root → 第 2 段選第 1 段為父 → 第 3 段選第 2 段為父
-- 整合成功後再按「🎬 僅匯出」，預期總長 **549 幀／22.875 秒**（209＋175＋209－22－22），可跟舊 `video/H3_finite_segments` 成片比對
-- 舊提示詞不需重寫：第 1 段是 root 無前綴；第 2、3 段 `[Shot 1]` 已寫 carried opening 0.917 秒，並在 `At 00:00.917` 才切新鏡頭，屬嚴格前綴式；六欄位順序齊全
 
 ## 最小串接方式
 
