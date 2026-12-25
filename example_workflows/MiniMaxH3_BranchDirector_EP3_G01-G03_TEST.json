@@ -1,0 +1,1387 @@
+{
+  "id": "2899d6fe-0e5b-479f-833f-9753f9863cc8",
+  "revision": 0,
+  "last_node_id": 500,
+  "last_link_id": 26,
+  "nodes": [
+    {
+      "id": 11,
+      "type": "MiniMaxH3TimelinePlanner",
+      "pos": [
+        100,
+        0
+      ],
+      "size": [
+        1650,
+        900
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MiniMaxH3TimelinePlanner",
+        "aux_id": "Songssx/ComfyUI-MiniMaxH3-TimelineDirector",
+        "ver": "bad313e7e1a7eb300a23aac9f094da63fb536430",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "import_preset",
+          "shape": 7,
+          "type": "MINIMAX_H3_TIMELINE_PRESET",
+          "link": null
+        },
+        {
+          "name": "prompt_index",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Material Plan",
+          "type": "MINIMAX_H3_TIMELINE_PLAN",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "Omni Media Bundle",
+          "type": "MINIMAX_H3_OMNI_MEDIA_BUNDLE",
+          "links": []
+        },
+        {
+          "name": "Segment Plan",
+          "type": "MINIMAX_H3_FINITE_SEGMENT_PLAN",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        1088,
+        1920,
+        8.708,
+        "{\"version\":10,\"fps\":24,\"globalPrompt\":\"\",\"secondPass\":true,\"secondPassModel\":\"minimax_h3_latent_upscaler_3d_bf16.safetensors\",\"secondPassHighSteps\":2,\"selection\":{\"start\":0,\"duration\":8.708333333333334},\"videoAudioEnabled\":true,\"videoClips\":[],\"images\":[{\"id\":\"mxlxknsr-q85lv6\",\"file\":\"minimax_h3_timeline_director/1797171608052_kqb2c_A1_門市正向.png\",\"name\":\"A1_門市正向.png\",\"width\":1152,\"height\":2048},{\"id\":\"mxlxkri2-y8zu5d\",\"file\":\"minimax_h3_timeline_director/1797171612747_il4r0_A3b_雨姐_v2_新設定圖.png\",\"name\":\"A3b_雨姐_v2_新設定圖.png\",\"width\":3840,\"height\":2160},{\"id\":\"mxlxl27j-vixyn3\",\"file\":\"minimax_h3_timeline_director/1797171626596_217np_A3a_阿良_v2_新設定圖.png\",\"name\":\"A3a_阿良_v2_新設定圖.png\",\"width\":3840,\"height\":2160},{\"id\":\"mxlxljlj-qcjsgc\",\"file\":\"minimax_h3_timeline_director/1797171649164_aq6k1_A1d_雙人同框.png\",\"name\":\"A1d_雙人同框.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxlxm23e-1n8u2w\",\"file\":\"minimax_h3_timeline_director/1797171673262_6r1d2_P1b_阿良櫃位機位.png\",\"name\":\"P1b_阿良櫃位機位.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxlxqkna-5c3eb7\",\"file\":\"minimax_h3_timeline_director/1797171883920_ubk87_P9_職業微笑定格.png\",\"name\":\"P9_職業微笑定格.png\",\"width\":1152,\"height\":2048},{\"id\":\"mxlyn7po-ijal3f\",\"file\":\"minimax_h3_timeline_director/1797173406712_i6u37_A11_阿嬤手機_深棕翻蓋殼.png\",\"name\":\"A11_阿嬤手機_深棕翻蓋殼.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxlynnl0-2cpt59\",\"file\":\"minimax_h3_timeline_director/1797173427306_zd1hx_A4_阿嬤_v2_新設定圖.png\",\"name\":\"A4_阿嬤_v2_新設定圖.png\",\"width\":3840,\"height\":2160},{\"id\":\"mxlyt8e1-6kjef3\",\"file\":\"minimax_h3_timeline_director/1797173687602_dfbuv_A1c1_門市反向_櫃檯1.png\",\"name\":\"A1c1_門市反向_櫃檯1.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxlyu0i0-mhe1x8\",\"file\":\"minimax_h3_timeline_director/1797173724072_nkfem_P1b_阿良櫃位機位.png\",\"name\":\"P1b_阿良櫃位機位.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxlyyn3q-eflrre\",\"file\":\"minimax_h3_timeline_director/1797173939866_bjax5_SB4_阿嬤櫃前喊話_定案.png\",\"name\":\"SB4_阿嬤櫃前喊話_定案.png\",\"width\":1152,\"height\":2048},{\"id\":\"mxlyywhb-c0ggjq\",\"file\":\"minimax_h3_timeline_director/1797173951951_jhqii_A1c1b_門市正向前半_無櫃檯.png\",\"name\":\"A1c1b_門市正向前半_無櫃檯.png\",\"width\":1152,\"height\":2048},{\"id\":\"mxm0axtx-wufymb\",\"file\":\"minimax_h3_timeline_director/1797176193228_dklir_SB3_阿嬤進場視角.png\",\"name\":\"SB3_阿嬤進場視角.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxmj6h3h-4ox4tb\",\"file\":\"minimax_h3_timeline_director/1797207897535_m7juu_SB5-B_教學指導_三人構圖_定案.png\",\"name\":\"SB5-B_教學指導_三人構圖_定案.png\",\"width\":1152,\"height\":2048},{\"id\":\"mxmj6vgq-c65b7s\",\"file\":\"minimax_h3_timeline_director/1797207916366_yu1hc_SB5-C_雨姐正面_定案.png\",\"name\":\"SB5-C_雨姐正面_定案.png\",\"width\":1152,\"height\":2048},{\"id\":\"mxmj79xs-kte26i\",\"file\":\"minimax_h3_timeline_director/1797207935172_93ieh_SB5-D_雨姐撇眼微笑_定案.png\",\"name\":\"SB5-D_雨姐撇眼微笑_定案.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxn0g55c-aknud2\",\"file\":\"minimax_h3_timeline_director/1797236902056_za449_A5_名牌_專員阿良.png\",\"name\":\"A5_名牌_專員阿良.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxn0g8rh-omqdhn\",\"file\":\"minimax_h3_timeline_director/1797236906735_e5b0e_A8_名牌_店長雨喬.png\",\"name\":\"A8_名牌_店長雨喬.png\",\"width\":1536,\"height\":2736}],\"audios\":[{\"id\":\"mxlywedc-4ft7gu\",\"file\":\"minimax_h3_timeline_director/1797173835284_ogwhg_03045.m4a\",\"name\":\"03045.m4a\",\"duration\":3.416667,\"trimStart\":0,\"audioMode\":\"reference\"}],\"segmentConfig\":{\"count\":3,\"activeIndex\":0,\"mode\":\"timeline\",\"segments\":[{\"images\":[\"mxlxknsr-q85lv6\",\"mxlxkri2-y8zu5d\",\"mxlxl27j-vixyn3\",\"mxlxljlj-qcjsgc\",\"mxlxm23e-1n8u2w\",\"mxlxqkna-5c3eb7\",\"mxn0g55c-aknud2\",\"mxn0g8rh-omqdhn\"],\"audios\":[],\"prompt\":\"subject_definitions:\\n<Subject 1> Ah-Liang: 24-year-old East Asian male clerk, handsome clean-cut face, neat two-block mushroom-cut hairstyle with airy bangs, light-blue polo uniform whose only marking is a single gold oval name tag clipped at his chest reading \\\"藍莓電信\\\" above \\\"專員 阿良\\\", its shape and engraving exactly per <Picture 7>; its tiny engraving stays softly blurred and unreadable at this distance, and the polo carries no other embroidery, print, logo or glyph anywhere.\\n<Subject 2> Yu-Chi, the store manager: about 30 years old, visually youthful East Asian woman, high ponytail, navy zip-up vest over a light-blue polo, whose only marking is a single gold oval name badge reading \\\"藍莓電信\\\" above \\\"店長 雨喬\\\", its shape and engraving exactly per <Picture 8>, small and softly readable at medium distance; the vest carries no other embroidery, print, logo or glyph anywhere, and the fabric below the badge stays bare navy.\\n<Picture 1> front master view of the store interior from the customer side: one single continuous white counter with orange front, glass privacy partitions, monitors, station signs and small flag stands, two orange bell stools on the customer side; behind the clerks the back wall with the round blueberry logo lightbox and tri-color stripes; phone-case display wall with plants at frame right; orange bench and a glass curtain-wall window (a window, not a door) at frame left; the main double-leaf glass door sits behind the camera in this view and never appears in frame; anchor for the shot 1 opening wide framing.\\n<Picture 2> full-body character sheet of the manager on a plain gray studio backdrop, anchor for her face, ponytail and navy vest.\\n<Picture 3> full-body character sheet of the clerk on a plain gray studio backdrop, anchor for his face, hairstyle and uniform.\\n<Picture 4> two-shot reference of both clerks standing behind the same continuous counter, the clerk at the left half and the manager at the right half scrolling her phone, both facing the same customer direction, no customer present, anchor for their standing positions and the shot 1 wide composition.\\n<Picture 5> over-the-shoulder camera-position reference from the clerk's station, anchor for the shot 2 framing behind the counter.\\n<Picture 6> storyboard medium-close front frame of the clerk facing camera with an over-bright strained mouth-corner smile, anchor for the shot 2 framing.\\n<Picture 7> product reference photograph of the clerk's single gold oval chest name tag exactly as defined for <Subject 1>, anchor for the badge's shape, layout and engraving in every frame where it is visible.\\n<Picture 8> product reference photograph of the manager's single gold oval chest name badge exactly as defined for <Subject 2>, anchor for the badge's shape, layout and engraving in every frame where it is visible.\\n\\nsummary:\\n[reference generation] A 8.708-second vertical 9:16 photorealistic comedy opening: a slow push-in from a wide front view of the store settles on the manager at her counter; she eyes her phone and deadpans a warning, he answers with a strained grin, and the segment freezes on his frozen smile.\\n\\nretention_analysis:\\n<Picture 1> fully_preserved for the opening wide framing, the counter geometry, chairs and the back-wall logo lightbox layout; no door appears in this view.\\n<Picture 2> attribute_transfer for the manager's face, ponytail, navy vest and uniform.\\n<Picture 3> attribute_transfer for the clerk's face, hairstyle and uniform.\\n<Picture 4> fully_preserved as the two-shot standing arrangement behind one continuous counter and as the shot 1 wide composition.\\n<Picture 5> partially_preserved as the shot 2 camera position behind the counter.\\n<Picture 6> fully_preserved as the shot 2 framing and the clerk's frozen grin design.\\n<Picture 7> attribute_transfer for the clerk's badge design and engraving.\\n<Picture 8> attribute_transfer for the clerk's badge design and engraving.\\n\\ndetailed_description:\\nPhotorealistic cinematic scene, vertical 9:16, realistic retail lighting with soft daylight at the door, natural skin texture, deadpan sitcom timing; every spoken line is delivered slowly and clearly at a relaxed, unhurried Taiwanese conversational pace with a full beat of silence after it, only one person ever speaks, and there are no mirrors or reflections anywhere in frame. All on-screen text follows the reference images exactly; no phone brand logo appears anywhere.\\nLocked orientation rule: behind the clerks is always the back wall with the round blueberry logo lightbox; the main double-leaf glass door and the front aisle always sit on the customer side, so in any customer-facing angle no door, street or window front appears behind the clerks, and in any staff-side angle the aisle and door may appear behind the customer while the logo wall stays behind the camera. Shot timing, camera moves and blocking come solely from the timestamps and directions written in this prompt; no external reference supplies timing. Spoken words exist only as audio: they are never rendered as on-screen text, captions, engravings or fabric decoration anywhere, and the only readable characters in frame are those printed on props exactly per their reference images. No subtitles ever appear: no caption text, subtitle bar, lower-third text or word-by-word highlighting is rendered anywhere in the frame, and the bottom of the frame always stays completely free of dialogue text. This segment is deliberately 非口播 (non-broadcast): the people in frame are story characters living inside a real store scene, never hosts or presenters addressing an audience, and the segment must never be rendered as a captioned talking-head broadcast clip.\\n[Shot 1] At 00:00.0 the shot opens on the front master view of <Picture 1> in the composition of <Picture 4>, framed deliberately tighter than the full width of those references: the camera sits just behind the two orange bell stools, the orange counter front fills the lower third of the frame, and both clerks read clearly from the waist up — <Subject 1> leaning on the left half of the counter, <Subject 2> behind the right half, head down scrolling her phone, while the logo lightbox back wall fills the background behind them with no door or street view anywhere in frame; the view never pulls back into a full-aisle establishing shot and no display table or bench crowds the frame edges. Both keep looking toward the main entrance and never look at each other. From the very first frame the camera begins one short smooth dolly-in toward <Subject 2> — a locked tripod-stable glide with no handheld jitter and no wobble — that never pauses; within about two seconds the push takes <Subject 1> out of frame and settles at 00:02.500 into a steady medium shot of <Subject 2> from the chest up; throughout the move both faces stay crisp, stable and fully rendered with no melting or warping, and the single gold oval badge on her navy vest stays visible with its two-line engraving small, crisp and stable, never turning into random glyphs. At 00:03.500 <Subject 2> says, without lifting her eyes from her phone, dry and flat, <d>[Chinese] 她又來找你了。</d> A full beat of stillness holds on her phone-scrolling until 00:06.000.\\n[Shot 2] At 00:06.000 the shot cuts to the medium-close front framing of <Picture 6>: <Subject 1> stands behind the counter facing camera toward the door direction, pulling on the signature over-bright strained mouth-corner smile; he says lightly, <d>[Chinese] 呵呵，這個月第三次了。</d> His lips move only during this line; from 00:07.800 his lips close and the strained grin freezes completely, holding motionless to the end of the segment as the still anchor for the next segment's seam.\\n\\noverall_soundscape: dialogue only — her dry flat warning and his strained answer are the only sounds in this segment; no door chime, no paper or cloth sounds, no air-conditioner hum, no room tone; every other sound is added later in post.\\nnon_diegetic_music: none — dialogue only; the soundtrack stays fully dry and all music is added later in post.\",\"startFrame\":0,\"endFrame\":209},{\"images\":[\"mxlyn7po-ijal3f\",\"mxlynnl0-2cpt59\",\"mxlxl27j-vixyn3\",\"mxlxknsr-q85lv6\",\"mxlyt8e1-6kjef3\",\"mxlyu0i0-mhe1x8\",\"mxm0axtx-wufymb\",\"mxlyyn3q-eflrre\",\"mxn0g55c-aknud2\"],\"audios\":[\"mxlywedc-4ft7gu\"],\"prompt\":\"subject_definitions:\\n<Subject 1> Ah-Liang: 24-year-old East Asian male clerk, handsome clean-cut face, neat two-block mushroom-cut hairstyle with airy bangs, light-blue polo uniform whose only marking is a single gold oval name tag clipped at his chest reading \\\"藍莓電信\\\" above \\\"專員 阿良\\\", its shape and engraving exactly per <Picture 9>; its tiny engraving stays softly blurred and unreadable at this distance, and the polo carries no other embroidery, print, logo or glyph anywhere.\\n<Subject 3> Grandma customer: about 70 years old, undyed gray short curly hair, small-floral short-sleeve blouse, a beige cloth tote bag hooked on her arm, a dark-brown leather folio flip-case phone in her hand, warm sweet smile.\\n<Picture 1> product reference of the grandma's dark-brown leather folio flip-case phone, anchor for the prop.\\n<Picture 2> full-body character sheet of the grandma on a plain gray studio backdrop, anchor for her face, hair, blouse and tote.\\n<Picture 3> full-body character sheet of the clerk on a plain gray studio backdrop, anchor for his face and uniform.\\n<Picture 4> front master view of the store, anchor for the fixed spatial layout and the back-wall logo lightbox.\\n<Picture 5> reverse master view from the clerk's station side: one single continuous long white counter crossing the near frame, the glass auto door beyond, screen contents softly out of focus and unreadable, anchor for the fixed spatial layout.\\n<Picture 6> over-the-shoulder camera-position reference from the clerk's station, anchor for the framing behind the counter.\\n<Picture 7> storyboard frame of the staff-side over-the-shoulder entry view: the clerk seen from behind, his head, shoulder and arm filling the near left foreground; beyond him the grandma already a few steps inside the store, mid-stride in the aisle walking from the main double-leaf glass door at the far end toward the counter, tote hooked on her shoulder, phone in hand; the display island with its plant at the left, the orange bench at the right, and the near counter corner with its monitor and keyboard crossing the bottom-right.\\n<Picture 8> storyboard frame of the staff-side view: the clerk seen from behind filling the near left foreground, the grandma standing across the counter facing camera with her phone in hand calling out loudly, the main double-leaf glass door and the street behind her, the orange bench at the right and the phone-case display wall at the left.\\n<Picture 9> product reference photograph of the clerk's single gold oval chest name tag exactly as defined for <Subject 1>, anchor for the badge's shape, layout and engraving in every frame where it is visible.\\n<Audio 1> a short spoken reference clip of the grandma's voice, used only as a voice-timbre reference; its words and timing are not reused.\\n\\nsummary:\\n[reference generation + audio reference] A 7.292-second vertical 9:16 photorealistic comedy scene: the grandma pushes into the store, calls across to the clerk to teach her phone, and his strained professional smile snaps back into place.\\n\\nretention_analysis:\\n<Picture 1> attribute_transfer for the flip-case phone prop.\\n<Picture 2> attribute_transfer for the grandma's face, hair, blouse and tote.\\n<Picture 3> attribute_transfer for the clerk's face and uniform.\\n<Picture 4> fully_preserved for layout and back-wall logo.\\n<Picture 5> partially_preserved as the counter geometry from the clerk's station side, screen contents kept out of focus.\\n<Picture 6> partially_preserved as the shot framing behind the counter.\\n<Picture 7> partially_preserved as the shot 2 entry composition.\\n<Picture 8> partially_preserved as the shot 3 composition.\\n<Picture 9> attribute_transfer for the clerk's badge design and engraving.\\n<Audio 1> reference for the grandma's voice timbre only; no words or timing copied.\\n\\ndetailed_description:\\nPhotorealistic cinematic scene, vertical 9:16, realistic retail lighting, natural skin texture, deadpan sitcom rhythm; all spoken lines are slow and clear, delivered at a relaxed, unhurried Taiwanese conversational pace, with a full beat of silence after each, only one person ever speaks, and no mirrors or reflections appear. The grandma's voice timbre copies <Audio 1> while her words follow this prompt exactly.\\nLocked orientation rule: behind the clerks is always the back wall with the round blueberry logo lightbox; the main double-leaf glass door and the front aisle always sit on the customer side, so in any customer-facing angle no door, street or window front appears behind the clerks, and in any staff-side angle the aisle and door may appear behind the customer while the logo wall stays behind the camera. Shot timing, camera moves and blocking come solely from the timestamps and directions written in this prompt; no external reference supplies timing. Spoken words exist only as audio: they are never rendered as on-screen text, captions, engravings or fabric decoration anywhere, and the only readable characters in frame are those printed on props exactly per their reference images. No subtitles ever appear: no caption text, subtitle bar, lower-third text or word-by-word highlighting is rendered anywhere in the frame, and the bottom of the frame always stays completely free of dialogue text. This segment is deliberately 非口播 (non-broadcast): the people in frame are story characters living inside a real store scene, never hosts or presenters addressing an audience, and the segment must never be rendered as a captioned talking-head broadcast clip.\\n[Shot 1] The segment continues from the preceding segment's final frame; during the carried opening 0.917 seconds, <Subject 1> keeps his frozen over-bright strained grin facing camera, motionless, the store behind him still empty of customers.\\n[Shot 2] At 00:00.917 the shot cuts to the staff-side over-the-shoulder entry view of <Picture 7>: <Subject 1> stands at his station seen from behind, his head, shoulder and arm filling the near left foreground, motionless; beyond him <Subject 3>, the only customer present with no identical second person anywhere, is already a few steps inside the store, mid-stride in the aisle with a warm sweet smile, her beige tote hooked on her shoulder and her dark-brown folio-flip-case phone in her hand, walking straight toward the counter and never stopping; the main double-leaf glass door stands at the far end behind her with the street beyond, the phone-case display wall and the white display island with its plant sit at the left behind <Subject 1>, the orange bench lines the right wall, and the near corner of the white counter with its monitor, its screen softly out of focus, and keyboard crosses the bottom-right of the frame; no second staff figure appears anywhere, and nobody stands in the aisle except <Subject 3>.\\n[Shot 3] At 00:02.125 the shot cuts to the two-person medium framing of <Picture 8>: the camera is completely locked off for this shot — a static tripod frame with no push-in, no pan, no tilt, no drift and no handheld shake from its first frame to its last; the white countertop and every prop on it keep exactly the positions and sizes they hold in the reference frame, and the only movement anywhere in the frame is the characters' performance. this is a staff-side reverse view facing the entrance: the left side of the frame belongs to <Subject 1>, seen from behind — the back of his head, his shoulder and his arm fill the near left foreground — and the near right foreground carries the corner of the white countertop with its monitor, its screen turned softly out of focus toward the camera, and a keyboard; between them in the middle ground, across the single continuous white counter, <Subject 3> stands on the customer side at the clerk's own half of the counter, facing the camera with her phone in one hand, and calls out loudly with full projection across the store, in her sweet carrying old-lady voice, <d>[Chinese] 阿良～來，教阿罵，阿罵想學手機裡會說話的那個！</d> The complete cast of this shot is exactly two people: <Subject 1> in the left foreground and <Subject 3> across the counter. The customer side between <Subject 3> and the counter holds only <Subject 3>, and no second staff figure stands in the aisle or beside her; behind <Subject 3> on the customer side the front aisle opens toward the main double-leaf glass door with the orange bench and phone display wall flanking it. From 00:05.825 the side of <Subject 1>'s face, visible in partial profile past his shoulder, shows his mouth corner twitch once, his eyes going hollow for a beat; at 00:06.300 he pulls the professional service smile back on; then everything holds still from 00:06.375 to the end of the segment as the still anchor for the next segment's seam.\\n\\noverall_soundscape: her single projected call is the only sound in this segment; the door chime, door motor whir, footsteps, tote rustle and hum are not generated here — all of them are added later in post.\\nnon_diegetic_music: none — dialogue only; the soundtrack stays fully dry and all music is added later in post.\",\"startFrame\":187,\"endFrame\":362},{\"images\":[\"mxlyn7po-ijal3f\",\"mxlyywhb-c0ggjq\",\"mxlxl27j-vixyn3\",\"mxlynnl0-2cpt59\",\"mxlyu0i0-mhe1x8\",\"mxmj6h3h-4ox4tb\",\"mxmj6vgq-c65b7s\",\"mxn0g55c-aknud2\",\"mxn0g8rh-omqdhn\"],\"audios\":[],\"prompt\":\"subject_definitions:\\n<Subject 1> Ah-Liang: 24-year-old East Asian male clerk, handsome clean-cut face, neat two-block mushroom-cut hairstyle with airy bangs, light-blue polo uniform whose only marking is a single gold oval name tag clipped at his chest reading \\\"藍莓電信\\\" above \\\"專員 阿良\\\", its shape and engraving exactly per <Picture 8>; its tiny engraving stays softly blurred and unreadable at this distance, and the polo carries no other embroidery, print, logo or glyph anywhere.\\n<Subject 2> Yu-Chi, the store manager: about 30, visually youthful, high ponytail, navy zip-up vest over a light-blue polo whose only marking is a single gold oval name badge reading \\\"藍莓電信\\\" above \\\"店長 雨喬\\\", its shape and engraving exactly per <Picture 9>; the vest carries no other embroidery, print, logo or glyph anywhere.\\n<Subject 3> Grandma customer: about 70, undyed gray short curly hair, small-floral short-sleeve blouse, beige cloth tote, dark-brown folio flip-case phone, warm sweet smile.\\n<Picture 1> product reference of the grandma's dark-brown folio flip-case phone.\\n<Picture 2> front half-view of the store interior without the counter, anchor for the chairs, bench and back-wall layout.\\n<Picture 3> full-body character sheet of the clerk on a plain gray studio backdrop.\\n<Picture 4> full-body character sheet of the grandma on a plain gray studio backdrop.\\n<Picture 5> over-the-shoulder camera-position reference from the clerk's station.\\n<Picture 6> storyboard frame of the three-person composition: the grandma seated on the orange bell chair on the customer side with her beige tote hanging on her shoulder, holding the dark-brown folio-flip-case phone with both hands, the clerk leaning down from inside the counter pointing at her screen, the manager standing at her own station in the background to the side, turned away toward the right of the frame in a detached idle posture; anchor for the shot 2 opening framing and for the detached turned-away posture <Subject 2> holds through shot 2 until her late turn.\\n<Picture 7> front medium frame of the store manager standing behind the counter facing camera with her hands folded before her and a faint closed-mouth smile, the round blueberry logo lightbox and the tri-color stripes on the wall behind her; anchor for the shot 2 push-in landing framing.\\n<Picture 8> product reference photograph of the clerk's single gold oval chest name tag exactly as defined for <Subject 1>, anchor for the badge's shape, layout and engraving in every frame where it is visible.\\n<Picture 9> product reference photograph of the manager's single gold oval chest name badge exactly as defined for <Subject 2>, anchor for the badge's shape, layout and engraving in every frame where it is visible.\\n\\nsummary:\\n[reference generation] A 8.708-second vertical 9:16 photorealistic comedy scene: the clerk teaches the grandma to record a voice message while she listens with her phone held ready and the manager stands detached in the background turned away from the lesson; the camera then makes one slow continuous push-in past the two of them and, in its final second, the manager rotates to face the lens; the camera then locks completely on that landed framing, where her eyes travel slowly toward the left of the frame and one mouth corner rises in a quiet amused smile; the segment holds on the manager's frozen knowing smile as the anchor into the inserted time card.\\n\\nretention_analysis:\\n<Picture 1> attribute_transfer for the flip-case phone.\\n<Picture 2> fully_preserved for chairs, bench and back-wall layout.\\n<Picture 3> attribute_transfer for the clerk.\\n<Picture 4> attribute_transfer for the grandma.\\n<Picture 5> partially_preserved as the framing behind the counter.\\n<Picture 6> partially_preserved as the shot 2 opening three-person composition with her exact seated posture, the tote on her shoulder, the flip-case phone in both hands and the manager's detached turned-away posture at her station in the background, which she holds through shot 2 until her late turn.\\n<Picture 7> partially_preserved as the shot 2 push-in landing framing of the manager facing camera with the logo lightbox wall behind.\\n<Picture 8> attribute_transfer for the clerk's badge design and engraving.\\n<Picture 9> attribute_transfer for the clerk's badge design and engraving.\\n\\ndetailed_description:\\nPhotorealistic cinematic scene, vertical 9:16, realistic retail lighting, natural skin texture, precise sitcom beat timing; the clerk's single instruction is slow and clear, delivered at a relaxed, unhurried Taiwanese conversational pace, and no phone brand logo appears anywhere.\\nLocked orientation rule: behind the clerks is always the back wall with the round blueberry logo lightbox; the main double-leaf glass door and the front aisle always sit on the customer side, so in any customer-facing angle no door, street or window front appears behind the clerks, and in any staff-side angle the aisle and door may appear behind the customer while the logo wall stays behind the camera. Shot timing, camera moves and blocking come solely from the timestamps and directions written in this prompt; no external reference supplies timing. Spoken words exist only as audio: they are never rendered as on-screen text, captions, engravings or fabric decoration anywhere, and the only readable characters in frame are those printed on props exactly per their reference images. No subtitles ever appear: no caption text, subtitle bar, lower-third text or word-by-word highlighting is rendered anywhere in the frame, and the bottom of the frame always stays completely free of dialogue text. This segment is deliberately 非口播 (non-broadcast): the people in frame are story characters living inside a real store scene, never hosts or presenters addressing an audience, and the segment must never be rendered as a captioned talking-head broadcast clip.\\nThe only camera movement in this segment is the single slow push-in written into shot 2; shot 1 is a locked-off static frame, and from 00:05.800 onward the camera is locked-off static as well.\\n[Shot 1] The segment continues from the preceding segment's final frame; during the carried opening 0.917 seconds, <Subject 1> holds his re-mounted professional smile motionless, <Subject 3> still standing before the counter, nothing else moves.\\n[Shot 2] At 00:00.917 the shot cuts to the three-person composition of <Picture 6> and stays one single continuous take until 00:05.800: <Subject 3> is seated on the orange bell chair before the left counter, her beige tote hanging on her shoulder, holding the dark-brown folio-flip-case phone with both hands at chest height; <Subject 1> stays inside the counter, leaning down slightly and pointing at her screen as he explains; <Subject 2> stands at her own station in the background to the side holding exactly the detached posture she holds in <Picture 6>: her body and head turned away toward the right of the frame, her gaze idle on the display wall beyond, her expression uninvolved; she is not watching the lesson and not facing the lens during this shot. <Subject 1> says, clear, rhythmic and unhurried, the instruction in three even steps, <d>[Chinese] 先按這個，再按這個，然後按這個就可以說話了。</d> delivered from 00:01.100 to 00:05.400. <Subject 3> keeps the phone held in both hands, eyes on the screen, listening, and says nothing. While <Subject 1> is still speaking, from 00:02.200 the camera begins one single slow continuous push-in, drifting past the two of them toward <Subject 2> in the background; it never stops until 00:05.800, when it has landed on the front medium framing of <Picture 7>. Throughout that entire push-in up to 00:04.800 <Subject 2> holds that same detached turned-away posture of <Picture 6> without any glance, reaction or movement, and the camera push-in is the only moving element in the frame. From 00:04.800 to 00:05.800, in the final second of the push only, <Subject 2> rotates slowly and smoothly from her turned-away posture to the exact frontal orientation of <Picture 7> as one single slow turn carried by her head and shoulders together, her gaze ending level on the lens with a faint closed-mouth smile; she looks toward neither <Subject 1> nor <Subject 3> before, during or after that turn, and she arrives frontal exactly at the 00:05.800 landing.\\n[Shot 3] From 00:05.800 the same single continuous take carries on with no cut of any kind: the push-in has just landed, and the camera locks completely on that exact landed framing, holding it on a fixed tripod frame for the rest of the segment with no push-in, no pan, no tilt, no drift and no handheld shake, and <Subject 2> is the only person in frame while <Subject 1> and <Subject 3> stay out of it. From 00:06.000 to 00:07.200 <Subject 2> gives one slow sidelong glance and one quiet smile in a single merged beat: beneath level lids her eyes travel slowly toward the left of the frame while her head stays a perfectly frontal portrait — chin level, neck still, face fully frontal — and the moment the glance lands, one mouth corner of <Subject 2> rises in a quiet amused knowing smile, her lips closed, and she says nothing. From 00:07.200 to the end of the segment everything holds completely still on that held expression as the anchor into the inserted time card. The camera never reframes, never drifts and never returns to the wider three-person composition.\\n\\noverall_soundscape: the clerk's instruction is the only sound in this segment; the screen taps, cloth and leather sounds and the hum are not generated here — all of them are added later in post.\\nnon_diegetic_music: none — dialogue only; the soundtrack stays fully dry and all music is added later in post.\",\"startFrame\":340,\"endFrame\":549}]}}",
+        ""
+      ],
+      "widgets_values_named": {
+        "width": 1088,
+        "height": 1920,
+        "generation_seconds": 8.708,
+        "timeline_data": "{\"version\":10,\"fps\":24,\"globalPrompt\":\"\",\"secondPass\":true,\"secondPassModel\":\"minimax_h3_latent_upscaler_3d_bf16.safetensors\",\"secondPassHighSteps\":2,\"selection\":{\"start\":0,\"duration\":8.708333333333334},\"videoAudioEnabled\":true,\"videoClips\":[],\"images\":[{\"id\":\"mxlxknsr-q85lv6\",\"file\":\"minimax_h3_timeline_director/1797171608052_kqb2c_A1_門市正向.png\",\"name\":\"A1_門市正向.png\",\"width\":1152,\"height\":2048},{\"id\":\"mxlxkri2-y8zu5d\",\"file\":\"minimax_h3_timeline_director/1797171612747_il4r0_A3b_雨姐_v2_新設定圖.png\",\"name\":\"A3b_雨姐_v2_新設定圖.png\",\"width\":3840,\"height\":2160},{\"id\":\"mxlxl27j-vixyn3\",\"file\":\"minimax_h3_timeline_director/1797171626596_217np_A3a_阿良_v2_新設定圖.png\",\"name\":\"A3a_阿良_v2_新設定圖.png\",\"width\":3840,\"height\":2160},{\"id\":\"mxlxljlj-qcjsgc\",\"file\":\"minimax_h3_timeline_director/1797171649164_aq6k1_A1d_雙人同框.png\",\"name\":\"A1d_雙人同框.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxlxm23e-1n8u2w\",\"file\":\"minimax_h3_timeline_director/1797171673262_6r1d2_P1b_阿良櫃位機位.png\",\"name\":\"P1b_阿良櫃位機位.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxlxqkna-5c3eb7\",\"file\":\"minimax_h3_timeline_director/1797171883920_ubk87_P9_職業微笑定格.png\",\"name\":\"P9_職業微笑定格.png\",\"width\":1152,\"height\":2048},{\"id\":\"mxlyn7po-ijal3f\",\"file\":\"minimax_h3_timeline_director/1797173406712_i6u37_A11_阿嬤手機_深棕翻蓋殼.png\",\"name\":\"A11_阿嬤手機_深棕翻蓋殼.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxlynnl0-2cpt59\",\"file\":\"minimax_h3_timeline_director/1797173427306_zd1hx_A4_阿嬤_v2_新設定圖.png\",\"name\":\"A4_阿嬤_v2_新設定圖.png\",\"width\":3840,\"height\":2160},{\"id\":\"mxlyt8e1-6kjef3\",\"file\":\"minimax_h3_timeline_director/1797173687602_dfbuv_A1c1_門市反向_櫃檯1.png\",\"name\":\"A1c1_門市反向_櫃檯1.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxlyu0i0-mhe1x8\",\"file\":\"minimax_h3_timeline_director/1797173724072_nkfem_P1b_阿良櫃位機位.png\",\"name\":\"P1b_阿良櫃位機位.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxlyyn3q-eflrre\",\"file\":\"minimax_h3_timeline_director/1797173939866_bjax5_SB4_阿嬤櫃前喊話_定案.png\",\"name\":\"SB4_阿嬤櫃前喊話_定案.png\",\"width\":1152,\"height\":2048},{\"id\":\"mxlyywhb-c0ggjq\",\"file\":\"minimax_h3_timeline_director/1797173951951_jhqii_A1c1b_門市正向前半_無櫃檯.png\",\"name\":\"A1c1b_門市正向前半_無櫃檯.png\",\"width\":1152,\"height\":2048},{\"id\":\"mxm0axtx-wufymb\",\"file\":\"minimax_h3_timeline_director/1797176193228_dklir_SB3_阿嬤進場視角.png\",\"name\":\"SB3_阿嬤進場視角.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxmj6h3h-4ox4tb\",\"file\":\"minimax_h3_timeline_director/1797207897535_m7juu_SB5-B_教學指導_三人構圖_定案.png\",\"name\":\"SB5-B_教學指導_三人構圖_定案.png\",\"width\":1152,\"height\":2048},{\"id\":\"mxmj6vgq-c65b7s\",\"file\":\"minimax_h3_timeline_director/1797207916366_yu1hc_SB5-C_雨姐正面_定案.png\",\"name\":\"SB5-C_雨姐正面_定案.png\",\"width\":1152,\"height\":2048},{\"id\":\"mxmj79xs-kte26i\",\"file\":\"minimax_h3_timeline_director/1797207935172_93ieh_SB5-D_雨姐撇眼微笑_定案.png\",\"name\":\"SB5-D_雨姐撇眼微笑_定案.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxn0g55c-aknud2\",\"file\":\"minimax_h3_timeline_director/1797236902056_za449_A5_名牌_專員阿良.png\",\"name\":\"A5_名牌_專員阿良.png\",\"width\":1536,\"height\":2736},{\"id\":\"mxn0g8rh-omqdhn\",\"file\":\"minimax_h3_timeline_director/1797236906735_e5b0e_A8_名牌_店長雨喬.png\",\"name\":\"A8_名牌_店長雨喬.png\",\"width\":1536,\"height\":2736}],\"audios\":[{\"id\":\"mxlywedc-4ft7gu\",\"file\":\"minimax_h3_timeline_director/1797173835284_ogwhg_03045.m4a\",\"name\":\"03045.m4a\",\"duration\":3.416667,\"trimStart\":0,\"audioMode\":\"reference\"}],\"segmentConfig\":{\"count\":3,\"activeIndex\":0,\"mode\":\"timeline\",\"segments\":[{\"images\":[\"mxlxknsr-q85lv6\",\"mxlxkri2-y8zu5d\",\"mxlxl27j-vixyn3\",\"mxlxljlj-qcjsgc\",\"mxlxm23e-1n8u2w\",\"mxlxqkna-5c3eb7\",\"mxn0g55c-aknud2\",\"mxn0g8rh-omqdhn\"],\"audios\":[],\"prompt\":\"subject_definitions:\\n<Subject 1> Ah-Liang: 24-year-old East Asian male clerk, handsome clean-cut face, neat two-block mushroom-cut hairstyle with airy bangs, light-blue polo uniform whose only marking is a single gold oval name tag clipped at his chest reading \\\"藍莓電信\\\" above \\\"專員 阿良\\\", its shape and engraving exactly per <Picture 7>; its tiny engraving stays softly blurred and unreadable at this distance, and the polo carries no other embroidery, print, logo or glyph anywhere.\\n<Subject 2> Yu-Chi, the store manager: about 30 years old, visually youthful East Asian woman, high ponytail, navy zip-up vest over a light-blue polo, whose only marking is a single gold oval name badge reading \\\"藍莓電信\\\" above \\\"店長 雨喬\\\", its shape and engraving exactly per <Picture 8>, small and softly readable at medium distance; the vest carries no other embroidery, print, logo or glyph anywhere, and the fabric below the badge stays bare navy.\\n<Picture 1> front master view of the store interior from the customer side: one single continuous white counter with orange front, glass privacy partitions, monitors, station signs and small flag stands, two orange bell stools on the customer side; behind the clerks the back wall with the round blueberry logo lightbox and tri-color stripes; phone-case display wall with plants at frame right; orange bench and a glass curtain-wall window (a window, not a door) at frame left; the main double-leaf glass door sits behind the camera in this view and never appears in frame; anchor for the shot 1 opening wide framing.\\n<Picture 2> full-body character sheet of the manager on a plain gray studio backdrop, anchor for her face, ponytail and navy vest.\\n<Picture 3> full-body character sheet of the clerk on a plain gray studio backdrop, anchor for his face, hairstyle and uniform.\\n<Picture 4> two-shot reference of both clerks standing behind the same continuous counter, the clerk at the left half and the manager at the right half scrolling her phone, both facing the same customer direction, no customer present, anchor for their standing positions and the shot 1 wide composition.\\n<Picture 5> over-the-shoulder camera-position reference from the clerk's station, anchor for the shot 2 framing behind the counter.\\n<Picture 6> storyboard medium-close front frame of the clerk facing camera with an over-bright strained mouth-corner smile, anchor for the shot 2 framing.\\n<Picture 7> product reference photograph of the clerk's single gold oval chest name tag exactly as defined for <Subject 1>, anchor for the badge's shape, layout and engraving in every frame where it is visible.\\n<Picture 8> product reference photograph of the manager's single gold oval chest name badge exactly as defined for <Subject 2>, anchor for the badge's shape, layout and engraving in every frame where it is visible.\\n\\nsummary:\\n[reference generation] A 8.708-second vertical 9:16 photorealistic comedy opening: a slow push-in from a wide front view of the store settles on the manager at her counter; she eyes her phone and deadpans a warning, he answers with a strained grin, and the segment freezes on his frozen smile.\\n\\nretention_analysis:\\n<Picture 1> fully_preserved for the opening wide framing, the counter geometry, chairs and the back-wall logo lightbox layout; no door appears in this view.\\n<Picture 2> attribute_transfer for the manager's face, ponytail, navy vest and uniform.\\n<Picture 3> attribute_transfer for the clerk's face, hairstyle and uniform.\\n<Picture 4> fully_preserved as the two-shot standing arrangement behind one continuous counter and as the shot 1 wide composition.\\n<Picture 5> partially_preserved as the shot 2 camera position behind the counter.\\n<Picture 6> fully_preserved as the shot 2 framing and the clerk's frozen grin design.\\n<Picture 7> attribute_transfer for the clerk's badge design and engraving.\\n<Picture 8> attribute_transfer for the clerk's badge design and engraving.\\n\\ndetailed_description:\\nPhotorealistic cinematic scene, vertical 9:16, realistic retail lighting with soft daylight at the door, natural skin texture, deadpan sitcom timing; every spoken line is delivered slowly and clearly at a relaxed, unhurried Taiwanese conversational pace with a full beat of silence after it, only one person ever speaks, and there are no mirrors or reflections anywhere in frame. All on-screen text follows the reference images exactly; no phone brand logo appears anywhere.\\nLocked orientation rule: behind the clerks is always the back wall with the round blueberry logo lightbox; the main double-leaf glass door and the front aisle always sit on the customer side, so in any customer-facing angle no door, street or window front appears behind the clerks, and in any staff-side angle the aisle and door may appear behind the customer while the logo wall stays behind the camera. Shot timing, camera moves and blocking come solely from the timestamps and directions written in this prompt; no external reference supplies timing. Spoken words exist only as audio: they are never rendered as on-screen text, captions, engravings or fabric decoration anywhere, and the only readable characters in frame are those printed on props exactly per their reference images. No subtitles ever appear: no caption text, subtitle bar, lower-third text or word-by-word highlighting is rendered anywhere in the frame, and the bottom of the frame always stays completely free of dialogue text. This segment is deliberately 非口播 (non-broadcast): the people in frame are story characters living inside a real store scene, never hosts or presenters addressing an audience, and the segment must never be rendered as a captioned talking-head broadcast clip.\\n[Shot 1] At 00:00.0 the shot opens on the front master view of <Picture 1> in the composition of <Picture 4>, framed deliberately tighter than the full width of those references: the camera sits just behind the two orange bell stools, the orange counter front fills the lower third of the frame, and both clerks read clearly from the waist up — <Subject 1> leaning on the left half of the counter, <Subject 2> behind the right half, head down scrolling her phone, while the logo lightbox back wall fills the background behind them with no door or street view anywhere in frame; the view never pulls back into a full-aisle establishing shot and no display table or bench crowds the frame edges. Both keep looking toward the main entrance and never look at each other. From the very first frame the camera begins one short smooth dolly-in toward <Subject 2> — a locked tripod-stable glide with no handheld jitter and no wobble — that never pauses; within about two seconds the push takes <Subject 1> out of frame and settles at 00:02.500 into a steady medium shot of <Subject 2> from the chest up; throughout the move both faces stay crisp, stable and fully rendered with no melting or warping, and the single gold oval badge on her navy vest stays visible with its two-line engraving small, crisp and stable, never turning into random glyphs. At 00:03.500 <Subject 2> says, without lifting her eyes from her phone, dry and flat, <d>[Chinese] 她又來找你了。</d> A full beat of stillness holds on her phone-scrolling until 00:06.000.\\n[Shot 2] At 00:06.000 the shot cuts to the medium-close front framing of <Picture 6>: <Subject 1> stands behind the counter facing camera toward the door direction, pulling on the signature over-bright strained mouth-corner smile; he says lightly, <d>[Chinese] 呵呵，這個月第三次了。</d> His lips move only during this line; from 00:07.800 his lips close and the strained grin freezes completely, holding motionless to the end of the segment as the still anchor for the next segment's seam.\\n\\noverall_soundscape: dialogue only — her dry flat warning and his strained answer are the only sounds in this segment; no door chime, no paper or cloth sounds, no air-conditioner hum, no room tone; every other sound is added later in post.\\nnon_diegetic_music: none — dialogue only; the soundtrack stays fully dry and all music is added later in post.\",\"startFrame\":0,\"endFrame\":209},{\"images\":[\"mxlyn7po-ijal3f\",\"mxlynnl0-2cpt59\",\"mxlxl27j-vixyn3\",\"mxlxknsr-q85lv6\",\"mxlyt8e1-6kjef3\",\"mxlyu0i0-mhe1x8\",\"mxm0axtx-wufymb\",\"mxlyyn3q-eflrre\",\"mxn0g55c-aknud2\"],\"audios\":[\"mxlywedc-4ft7gu\"],\"prompt\":\"subject_definitions:\\n<Subject 1> Ah-Liang: 24-year-old East Asian male clerk, handsome clean-cut face, neat two-block mushroom-cut hairstyle with airy bangs, light-blue polo uniform whose only marking is a single gold oval name tag clipped at his chest reading \\\"藍莓電信\\\" above \\\"專員 阿良\\\", its shape and engraving exactly per <Picture 9>; its tiny engraving stays softly blurred and unreadable at this distance, and the polo carries no other embroidery, print, logo or glyph anywhere.\\n<Subject 3> Grandma customer: about 70 years old, undyed gray short curly hair, small-floral short-sleeve blouse, a beige cloth tote bag hooked on her arm, a dark-brown leather folio flip-case phone in her hand, warm sweet smile.\\n<Picture 1> product reference of the grandma's dark-brown leather folio flip-case phone, anchor for the prop.\\n<Picture 2> full-body character sheet of the grandma on a plain gray studio backdrop, anchor for her face, hair, blouse and tote.\\n<Picture 3> full-body character sheet of the clerk on a plain gray studio backdrop, anchor for his face and uniform.\\n<Picture 4> front master view of the store, anchor for the fixed spatial layout and the back-wall logo lightbox.\\n<Picture 5> reverse master view from the clerk's station side: one single continuous long white counter crossing the near frame, the glass auto door beyond, screen contents softly out of focus and unreadable, anchor for the fixed spatial layout.\\n<Picture 6> over-the-shoulder camera-position reference from the clerk's station, anchor for the framing behind the counter.\\n<Picture 7> storyboard frame of the staff-side over-the-shoulder entry view: the clerk seen from behind, his head, shoulder and arm filling the near left foreground; beyond him the grandma already a few steps inside the store, mid-stride in the aisle walking from the main double-leaf glass door at the far end toward the counter, tote hooked on her shoulder, phone in hand; the display island with its plant at the left, the orange bench at the right, and the near counter corner with its monitor and keyboard crossing the bottom-right.\\n<Picture 8> storyboard frame of the staff-side view: the clerk seen from behind filling the near left foreground, the grandma standing across the counter facing camera with her phone in hand calling out loudly, the main double-leaf glass door and the street behind her, the orange bench at the right and the phone-case display wall at the left.\\n<Picture 9> product reference photograph of the clerk's single gold oval chest name tag exactly as defined for <Subject 1>, anchor for the badge's shape, layout and engraving in every frame where it is visible.\\n<Audio 1> a short spoken reference clip of the grandma's voice, used only as a voice-timbre reference; its words and timing are not reused.\\n\\nsummary:\\n[reference generation + audio reference] A 7.292-second vertical 9:16 photorealistic comedy scene: the grandma pushes into the store, calls across to the clerk to teach her phone, and his strained professional smile snaps back into place.\\n\\nretention_analysis:\\n<Picture 1> attribute_transfer for the flip-case phone prop.\\n<Picture 2> attribute_transfer for the grandma's face, hair, blouse and tote.\\n<Picture 3> attribute_transfer for the clerk's face and uniform.\\n<Picture 4> fully_preserved for layout and back-wall logo.\\n<Picture 5> partially_preserved as the counter geometry from the clerk's station side, screen contents kept out of focus.\\n<Picture 6> partially_preserved as the shot framing behind the counter.\\n<Picture 7> partially_preserved as the shot 2 entry composition.\\n<Picture 8> partially_preserved as the shot 3 composition.\\n<Picture 9> attribute_transfer for the clerk's badge design and engraving.\\n<Audio 1> reference for the grandma's voice timbre only; no words or timing copied.\\n\\ndetailed_description:\\nPhotorealistic cinematic scene, vertical 9:16, realistic retail lighting, natural skin texture, deadpan sitcom rhythm; all spoken lines are slow and clear, delivered at a relaxed, unhurried Taiwanese conversational pace, with a full beat of silence after each, only one person ever speaks, and no mirrors or reflections appear. The grandma's voice timbre copies <Audio 1> while her words follow this prompt exactly.\\nLocked orientation rule: behind the clerks is always the back wall with the round blueberry logo lightbox; the main double-leaf glass door and the front aisle always sit on the customer side, so in any customer-facing angle no door, street or window front appears behind the clerks, and in any staff-side angle the aisle and door may appear behind the customer while the logo wall stays behind the camera. Shot timing, camera moves and blocking come solely from the timestamps and directions written in this prompt; no external reference supplies timing. Spoken words exist only as audio: they are never rendered as on-screen text, captions, engravings or fabric decoration anywhere, and the only readable characters in frame are those printed on props exactly per their reference images. No subtitles ever appear: no caption text, subtitle bar, lower-third text or word-by-word highlighting is rendered anywhere in the frame, and the bottom of the frame always stays completely free of dialogue text. This segment is deliberately 非口播 (non-broadcast): the people in frame are story characters living inside a real store scene, never hosts or presenters addressing an audience, and the segment must never be rendered as a captioned talking-head broadcast clip.\\n[Shot 1] The segment continues from the preceding segment's final frame; during the carried opening 0.917 seconds, <Subject 1> keeps his frozen over-bright strained grin facing camera, motionless, the store behind him still empty of customers.\\n[Shot 2] At 00:00.917 the shot cuts to the staff-side over-the-shoulder entry view of <Picture 7>: <Subject 1> stands at his station seen from behind, his head, shoulder and arm filling the near left foreground, motionless; beyond him <Subject 3>, the only customer present with no identical second person anywhere, is already a few steps inside the store, mid-stride in the aisle with a warm sweet smile, her beige tote hooked on her shoulder and her dark-brown folio-flip-case phone in her hand, walking straight toward the counter and never stopping; the main double-leaf glass door stands at the far end behind her with the street beyond, the phone-case display wall and the white display island with its plant sit at the left behind <Subject 1>, the orange bench lines the right wall, and the near corner of the white counter with its monitor, its screen softly out of focus, and keyboard crosses the bottom-right of the frame; no second staff figure appears anywhere, and nobody stands in the aisle except <Subject 3>.\\n[Shot 3] At 00:02.125 the shot cuts to the two-person medium framing of <Picture 8>: the camera is completely locked off for this shot — a static tripod frame with no push-in, no pan, no tilt, no drift and no handheld shake from its first frame to its last; the white countertop and every prop on it keep exactly the positions and sizes they hold in the reference frame, and the only movement anywhere in the frame is the characters' performance. this is a staff-side reverse view facing the entrance: the left side of the frame belongs to <Subject 1>, seen from behind — the back of his head, his shoulder and his arm fill the near left foreground — and the near right foreground carries the corner of the white countertop with its monitor, its screen turned softly out of focus toward the camera, and a keyboard; between them in the middle ground, across the single continuous white counter, <Subject 3> stands on the customer side at the clerk's own half of the counter, facing the camera with her phone in one hand, and calls out loudly with full projection across the store, in her sweet carrying old-lady voice, <d>[Chinese] 阿良～來，教阿罵，阿罵想學手機裡會說話的那個！</d> The complete cast of this shot is exactly two people: <Subject 1> in the left foreground and <Subject 3> across the counter. The customer side between <Subject 3> and the counter holds only <Subject 3>, and no second staff figure stands in the aisle or beside her; behind <Subject 3> on the customer side the front aisle opens toward the main double-leaf glass door with the orange bench and phone display wall flanking it. From 00:05.825 the side of <Subject 1>'s face, visible in partial profile past his shoulder, shows his mouth corner twitch once, his eyes going hollow for a beat; at 00:06.300 he pulls the professional service smile back on; then everything holds still from 00:06.375 to the end of the segment as the still anchor for the next segment's seam.\\n\\noverall_soundscape: her single projected call is the only sound in this segment; the door chime, door motor whir, footsteps, tote rustle and hum are not generated here — all of them are added later in post.\\nnon_diegetic_music: none — dialogue only; the soundtrack stays fully dry and all music is added later in post.\",\"startFrame\":187,\"endFrame\":362},{\"images\":[\"mxlyn7po-ijal3f\",\"mxlyywhb-c0ggjq\",\"mxlxl27j-vixyn3\",\"mxlynnl0-2cpt59\",\"mxlyu0i0-mhe1x8\",\"mxmj6h3h-4ox4tb\",\"mxmj6vgq-c65b7s\",\"mxn0g55c-aknud2\",\"mxn0g8rh-omqdhn\"],\"audios\":[],\"prompt\":\"subject_definitions:\\n<Subject 1> Ah-Liang: 24-year-old East Asian male clerk, handsome clean-cut face, neat two-block mushroom-cut hairstyle with airy bangs, light-blue polo uniform whose only marking is a single gold oval name tag clipped at his chest reading \\\"藍莓電信\\\" above \\\"專員 阿良\\\", its shape and engraving exactly per <Picture 8>; its tiny engraving stays softly blurred and unreadable at this distance, and the polo carries no other embroidery, print, logo or glyph anywhere.\\n<Subject 2> Yu-Chi, the store manager: about 30, visually youthful, high ponytail, navy zip-up vest over a light-blue polo whose only marking is a single gold oval name badge reading \\\"藍莓電信\\\" above \\\"店長 雨喬\\\", its shape and engraving exactly per <Picture 9>; the vest carries no other embroidery, print, logo or glyph anywhere.\\n<Subject 3> Grandma customer: about 70, undyed gray short curly hair, small-floral short-sleeve blouse, beige cloth tote, dark-brown folio flip-case phone, warm sweet smile.\\n<Picture 1> product reference of the grandma's dark-brown folio flip-case phone.\\n<Picture 2> front half-view of the store interior without the counter, anchor for the chairs, bench and back-wall layout.\\n<Picture 3> full-body character sheet of the clerk on a plain gray studio backdrop.\\n<Picture 4> full-body character sheet of the grandma on a plain gray studio backdrop.\\n<Picture 5> over-the-shoulder camera-position reference from the clerk's station.\\n<Picture 6> storyboard frame of the three-person composition: the grandma seated on the orange bell chair on the customer side with her beige tote hanging on her shoulder, holding the dark-brown folio-flip-case phone with both hands, the clerk leaning down from inside the counter pointing at her screen, the manager standing at her own station in the background to the side, turned away toward the right of the frame in a detached idle posture; anchor for the shot 2 opening framing and for the detached turned-away posture <Subject 2> holds through shot 2 until her late turn.\\n<Picture 7> front medium frame of the store manager standing behind the counter facing camera with her hands folded before her and a faint closed-mouth smile, the round blueberry logo lightbox and the tri-color stripes on the wall behind her; anchor for the shot 2 push-in landing framing.\\n<Picture 8> product reference photograph of the clerk's single gold oval chest name tag exactly as defined for <Subject 1>, anchor for the badge's shape, layout and engraving in every frame where it is visible.\\n<Picture 9> product reference photograph of the manager's single gold oval chest name badge exactly as defined for <Subject 2>, anchor for the badge's shape, layout and engraving in every frame where it is visible.\\n\\nsummary:\\n[reference generation] A 8.708-second vertical 9:16 photorealistic comedy scene: the clerk teaches the grandma to record a voice message while she listens with her phone held ready and the manager stands detached in the background turned away from the lesson; the camera then makes one slow continuous push-in past the two of them and, in its final second, the manager rotates to face the lens; the camera then locks completely on that landed framing, where her eyes travel slowly toward the left of the frame and one mouth corner rises in a quiet amused smile; the segment holds on the manager's frozen knowing smile as the anchor into the inserted time card.\\n\\nretention_analysis:\\n<Picture 1> attribute_transfer for the flip-case phone.\\n<Picture 2> fully_preserved for chairs, bench and back-wall layout.\\n<Picture 3> attribute_transfer for the clerk.\\n<Picture 4> attribute_transfer for the grandma.\\n<Picture 5> partially_preserved as the framing behind the counter.\\n<Picture 6> partially_preserved as the shot 2 opening three-person composition with her exact seated posture, the tote on her shoulder, the flip-case phone in both hands and the manager's detached turned-away posture at her station in the background, which she holds through shot 2 until her late turn.\\n<Picture 7> partially_preserved as the shot 2 push-in landing framing of the manager facing camera with the logo lightbox wall behind.\\n<Picture 8> attribute_transfer for the clerk's badge design and engraving.\\n<Picture 9> attribute_transfer for the clerk's badge design and engraving.\\n\\ndetailed_description:\\nPhotorealistic cinematic scene, vertical 9:16, realistic retail lighting, natural skin texture, precise sitcom beat timing; the clerk's single instruction is slow and clear, delivered at a relaxed, unhurried Taiwanese conversational pace, and no phone brand logo appears anywhere.\\nLocked orientation rule: behind the clerks is always the back wall with the round blueberry logo lightbox; the main double-leaf glass door and the front aisle always sit on the customer side, so in any customer-facing angle no door, street or window front appears behind the clerks, and in any staff-side angle the aisle and door may appear behind the customer while the logo wall stays behind the camera. Shot timing, camera moves and blocking come solely from the timestamps and directions written in this prompt; no external reference supplies timing. Spoken words exist only as audio: they are never rendered as on-screen text, captions, engravings or fabric decoration anywhere, and the only readable characters in frame are those printed on props exactly per their reference images. No subtitles ever appear: no caption text, subtitle bar, lower-third text or word-by-word highlighting is rendered anywhere in the frame, and the bottom of the frame always stays completely free of dialogue text. This segment is deliberately 非口播 (non-broadcast): the people in frame are story characters living inside a real store scene, never hosts or presenters addressing an audience, and the segment must never be rendered as a captioned talking-head broadcast clip.\\nThe only camera movement in this segment is the single slow push-in written into shot 2; shot 1 is a locked-off static frame, and from 00:05.800 onward the camera is locked-off static as well.\\n[Shot 1] The segment continues from the preceding segment's final frame; during the carried opening 0.917 seconds, <Subject 1> holds his re-mounted professional smile motionless, <Subject 3> still standing before the counter, nothing else moves.\\n[Shot 2] At 00:00.917 the shot cuts to the three-person composition of <Picture 6> and stays one single continuous take until 00:05.800: <Subject 3> is seated on the orange bell chair before the left counter, her beige tote hanging on her shoulder, holding the dark-brown folio-flip-case phone with both hands at chest height; <Subject 1> stays inside the counter, leaning down slightly and pointing at her screen as he explains; <Subject 2> stands at her own station in the background to the side holding exactly the detached posture she holds in <Picture 6>: her body and head turned away toward the right of the frame, her gaze idle on the display wall beyond, her expression uninvolved; she is not watching the lesson and not facing the lens during this shot. <Subject 1> says, clear, rhythmic and unhurried, the instruction in three even steps, <d>[Chinese] 先按這個，再按這個，然後按這個就可以說話了。</d> delivered from 00:01.100 to 00:05.400. <Subject 3> keeps the phone held in both hands, eyes on the screen, listening, and says nothing. While <Subject 1> is still speaking, from 00:02.200 the camera begins one single slow continuous push-in, drifting past the two of them toward <Subject 2> in the background; it never stops until 00:05.800, when it has landed on the front medium framing of <Picture 7>. Throughout that entire push-in up to 00:04.800 <Subject 2> holds that same detached turned-away posture of <Picture 6> without any glance, reaction or movement, and the camera push-in is the only moving element in the frame. From 00:04.800 to 00:05.800, in the final second of the push only, <Subject 2> rotates slowly and smoothly from her turned-away posture to the exact frontal orientation of <Picture 7> as one single slow turn carried by her head and shoulders together, her gaze ending level on the lens with a faint closed-mouth smile; she looks toward neither <Subject 1> nor <Subject 3> before, during or after that turn, and she arrives frontal exactly at the 00:05.800 landing.\\n[Shot 3] From 00:05.800 the same single continuous take carries on with no cut of any kind: the push-in has just landed, and the camera locks completely on that exact landed framing, holding it on a fixed tripod frame for the rest of the segment with no push-in, no pan, no tilt, no drift and no handheld shake, and <Subject 2> is the only person in frame while <Subject 1> and <Subject 3> stay out of it. From 00:06.000 to 00:07.200 <Subject 2> gives one slow sidelong glance and one quiet smile in a single merged beat: beneath level lids her eyes travel slowly toward the left of the frame while her head stays a perfectly frontal portrait — chin level, neck still, face fully frontal — and the moment the glance lands, one mouth corner of <Subject 2> rises in a quiet amused knowing smile, her lips closed, and she says nothing. From 00:07.200 to the end of the segment everything holds completely still on that held expression as the anchor into the inserted time card. The camera never reframes, never drifts and never returns to the wider three-person composition.\\n\\noverall_soundscape: the clerk's instruction is the only sound in this segment; the screen taps, cloth and leather sounds and the hum are not generated here — all of them are added later in post.\\nnon_diegetic_music: none — dialogue only; the soundtrack stays fully dry and all music is added later in post.\",\"startFrame\":340,\"endFrame\":549}]}}",
+        "minimax_h3_timeline": ""
+      }
+    },
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        1900,
+        0
+      ],
+      "size": [
+        420,
+        82
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.34.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "Sulphur3_10ErosMax_SingularityV2_TriPRISM_TurboFusion_realism_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        1900,
+        130
+      ],
+      "size": [
+        420,
+        106
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.34.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_32b_heretic_minimax_h3_nvfp4.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_heretic_minimax_h3_nvfp4.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        1900,
+        295
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.34.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            5,
+            11,
+            22
+          ]
+        }
+      ],
+      "widgets_values": [
+        "vae/minimax_h3_video_vae_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "vae/minimax_h3_video_vae_fp16.safetensors"
+      }
+    },
+    {
+      "id": 8,
+      "type": "VAELoader",
+      "pos": [
+        1900,
+        385
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.34.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            6,
+            13,
+            24
+          ]
+        }
+      ],
+      "widgets_values": [
+        "vae/minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "vae/minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    {
+      "id": 13,
+      "type": "KSamplerSelect",
+      "pos": [
+        2380,
+        295
+      ],
+      "size": [
+        220,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSamplerSelect",
+        "cnr_id": "comfy-core",
+        "ver": "0.34.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "widgets_values": [
+        "euler"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      }
+    },
+    {
+      "id": 17,
+      "type": "BasicScheduler",
+      "pos": [
+        2380,
+        390
+      ],
+      "size": [
+        280,
+        106
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "BasicScheduler",
+        "cnr_id": "comfy-core",
+        "ver": "0.34.0",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "widgets_values": [
+        "simple",
+        8,
+        1
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1
+      }
+    },
+    {
+      "id": 61,
+      "type": "PathchSageAttentionKJ",
+      "pos": [
+        2380,
+        120
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "PathchSageAttentionKJ",
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "70701d2a11d4797cf52733290ed0b6b5037148d9",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            2,
+            3
+          ]
+        }
+      ],
+      "widgets_values": [
+        "auto",
+        false
+      ],
+      "widgets_values_named": {
+        "sage_attention": "auto",
+        "allow_compile": false
+      }
+    },
+    {
+      "id": 368,
+      "type": "MiniMaxClipBinTreePicker",
+      "pos": [
+        1900,
+        680
+      ],
+      "size": [
+        1092.6566,
+        695.729
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MiniMaxClipBinTreePicker",
+        "aux_id": "knoic/ComfyUI-MiniMaxH3-PrefixStream",
+        "ver": "bff1347341eb1dcdd121c0a74430aee7d8c2020e",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "project_name": true,
+            "mode": true,
+            "filter_rating": true,
+            "clip_selection": true,
+            "custom_clip_path": true
+          },
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "clip_bin_view": "tree"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "tail_frame",
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "slot_index": 2,
+          "links": []
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "slot_index": 3,
+          "links": []
+        },
+        {
+          "name": "clip_id",
+          "type": "STRING",
+          "slot_index": 4,
+          "links": []
+        },
+        {
+          "name": "lineage",
+          "type": "STRING",
+          "slot_index": 5,
+          "links": [
+            23
+          ]
+        },
+        {
+          "name": "clip_context",
+          "type": "MINIMAX_CLIP_CONTEXT",
+          "slot_index": 6,
+          "links": [
+            14,
+            18
+          ]
+        }
+      ],
+      "title": "MiniMax H3 Clip Bin Tree Picker (Lineage Graph)",
+      "widgets_values": [
+        "EP3_G01_G03_Unified_TEST",
+        "Auto (首段全新 / 后续自动接力)",
+        "All (1-5 ⭐)",
+        "latest",
+        "",
+        "",
+        0,
+        "",
+        "Tree (关系树)",
+        ""
+      ],
+      "widgets_values_named": {
+        "project_name": "EP3_G01_G03_Unified_TEST",
+        "mode": "Auto (首段全新 / 后续自动接力)",
+        "filter_rating": "All (1-5 ⭐)",
+        "clip_selection": "latest",
+        "custom_clip_path": "",
+        "export_start_clip_id": "",
+        "branch_cut_frames": 0,
+        "scene_cut_after_id": "",
+        "view_mode": "Tree (关系树)"
+      }
+    },
+    {
+      "id": 500,
+      "type": "MiniMaxH3BranchShotSampler",
+      "pos": [
+        3150,
+        280
+      ],
+      "size": [
+        430,
+        470
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 4
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 5
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 6
+        },
+        {
+          "name": "plan",
+          "type": "*",
+          "link": 7
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 8
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 9
+        },
+        {
+          "name": "context_latent",
+          "type": "LATENT",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sampled_latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            11,
+            16,
+            12,
+            17
+          ]
+        },
+        {
+          "name": "resolved_prompt",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": [
+            20,
+            21
+          ]
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3BranchShotSampler"
+      },
+      "widgets_values": [
+        361898023549,
+        "fixed",
+        22,
+        true,
+        "match",
+        ""
+      ]
+    },
+    {
+      "id": 379,
+      "type": "MiniMaxContextAVVAEDecode",
+      "pos": [
+        3700,
+        100
+      ],
+      "size": [
+        460,
+        200
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MiniMaxContextAVVAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "video_vae",
+          "type": "VAE",
+          "link": 11
+        },
+        {
+          "name": "curr_latent",
+          "type": "LATENT",
+          "link": 12
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 13
+        },
+        {
+          "name": "prev_latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "clip_context",
+          "shape": 7,
+          "type": "MINIMAX_CLIP_CONTEXT",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            14,
+            18,
+            15,
+            19
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": [
+            15,
+            16
+          ]
+        },
+        {
+          "name": "total_frames",
+          "type": "INT",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "🎬 Context AV VAE Decode（連續解碼並裁掉重複前綴）",
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 105,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        4250,
+        -100
+      ],
+      "size": [
+        480,
+        520
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VHS_VideoCombine",
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "449839959f0153fb8a57211a9364c55163935ca9",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        },
+        "widget_ue_connectable": {}
+      },
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "label": "frame_rate",
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "frame_rate"
+          },
+          "link": null
+        },
+        {
+          "label": "loop_count",
+          "name": "loop_count",
+          "type": "INT",
+          "widget": {
+            "name": "loop_count"
+          },
+          "link": null
+        },
+        {
+          "label": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "label": "format",
+          "name": "format",
+          "type": "COMBO",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "label": "pingpong",
+          "name": "pingpong",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "pingpong"
+          },
+          "link": null
+        },
+        {
+          "label": "save_output",
+          "name": "save_output",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_output"
+          },
+          "link": null
+        },
+        {
+          "label": "音频",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 16
+        },
+        {
+          "label": "批次管理",
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "label": "vae",
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "文件名",
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": [
+            19,
+            20
+          ]
+        }
+      ],
+      "title": "Save Clean Branch Clip (AV Synced)",
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "H3_EP3_branch_shot",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 16,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": true,
+          "paused": false,
+          "params": {}
+        }
+      },
+      "widgets_values_named": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "H3_EP3_branch_shot",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 16,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": true,
+          "paused": false,
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": 376,
+      "type": "PrefixStreamClipBinSaver",
+      "pos": [
+        4250,
+        480
+      ],
+      "size": [
+        506,
+        380
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrefixStreamClipBinSaver",
+        "aux_id": "knoic/ComfyUI-MiniMaxH3-PrefixStream",
+        "ver": "bff1347341eb1dcdd121c0a74430aee7d8c2020e",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "project_name": true,
+            "shot_tag": true,
+            "rating": true,
+            "prompt": true,
+            "parent_clip_id": true
+          },
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 17
+        },
+        {
+          "name": "clip_context",
+          "shape": 7,
+          "type": "MINIMAX_CLIP_CONTEXT",
+          "link": 18
+        },
+        {
+          "name": "images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 19
+        },
+        {
+          "name": "video_file_name",
+          "shape": 7,
+          "type": "*",
+          "link": 20
+        },
+        {
+          "name": "prompt",
+          "shape": 7,
+          "type": "STRING",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clip_id",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "name": "preview_image",
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "bin_path",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "EP3_G01_G03_Unified_TEST",
+        ""
+      ],
+      "widgets_values_named": {
+        "project_name": "EP3_G01_G03_Unified_TEST",
+        "shot_tag": ""
+      }
+    },
+    {
+      "id": 377,
+      "type": "MiniMaxClipBinLineageDecode",
+      "pos": [
+        3700,
+        950
+      ],
+      "size": [
+        560,
+        170
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "MiniMaxClipBinLineageDecode"
+      },
+      "inputs": [
+        {
+          "name": "video_vae",
+          "type": "VAE",
+          "link": 22
+        },
+        {
+          "name": "lineage",
+          "type": "STRING",
+          "link": 23
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            24,
+            25
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": [
+            25,
+            26
+          ]
+        },
+        {
+          "name": "total_frames",
+          "type": "INT",
+          "slot_index": 2,
+          "links": []
+        },
+        {
+          "name": "export_report",
+          "type": "STRING",
+          "slot_index": 3,
+          "links": []
+        }
+      ],
+      "title": "🎬 Clip Bin Lineage Decode（由 Tree 的「僅匯出」觸發）",
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "use_context_halo": true
+      }
+    },
+    {
+      "id": 378,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        4320,
+        950
+      ],
+      "size": [
+        480,
+        400
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 4,
+      "properties": {
+        "Node name for S&R": "VHS_VideoCombine"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 25
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 26
+        },
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "title": "🎬 Save Seamless Long Video（由「僅匯出」觸發）",
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "H3_EP3_seamless_export",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 16,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": true,
+          "paused": false,
+          "params": {}
+        }
+      },
+      "widgets_values_named": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "H3_EP3_seamless_export",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 16,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": true,
+          "paused": false,
+          "params": {}
+        }
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      61,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      61,
+      0,
+      17,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      61,
+      0,
+      500,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      2,
+      0,
+      500,
+      1,
+      "CLIP"
+    ],
+    [
+      5,
+      3,
+      0,
+      500,
+      2,
+      "VAE"
+    ],
+    [
+      6,
+      8,
+      0,
+      500,
+      3,
+      "VAE"
+    ],
+    [
+      7,
+      11,
+      0,
+      500,
+      4,
+      "MINIMAX_H3_TIMELINE_PLAN"
+    ],
+    [
+      8,
+      13,
+      0,
+      500,
+      5,
+      "SAMPLER"
+    ],
+    [
+      9,
+      17,
+      0,
+      500,
+      6,
+      "SIGMAS"
+    ],
+    [
+      10,
+      368,
+      0,
+      500,
+      7,
+      "LATENT"
+    ],
+    [
+      11,
+      3,
+      0,
+      379,
+      0,
+      "VAE"
+    ],
+    [
+      12,
+      500,
+      0,
+      379,
+      1,
+      "LATENT"
+    ],
+    [
+      13,
+      8,
+      0,
+      379,
+      2,
+      "VAE"
+    ],
+    [
+      14,
+      368,
+      6,
+      379,
+      4,
+      "MINIMAX_CLIP_CONTEXT"
+    ],
+    [
+      15,
+      379,
+      0,
+      105,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      379,
+      1,
+      105,
+      7,
+      "AUDIO"
+    ],
+    [
+      17,
+      500,
+      0,
+      376,
+      0,
+      "LATENT"
+    ],
+    [
+      18,
+      368,
+      6,
+      376,
+      1,
+      "MINIMAX_CLIP_CONTEXT"
+    ],
+    [
+      19,
+      379,
+      0,
+      376,
+      2,
+      "IMAGE"
+    ],
+    [
+      20,
+      105,
+      0,
+      376,
+      3,
+      "VHS_FILENAMES"
+    ],
+    [
+      21,
+      500,
+      1,
+      376,
+      4,
+      "STRING"
+    ],
+    [
+      22,
+      3,
+      0,
+      377,
+      0,
+      "VAE"
+    ],
+    [
+      23,
+      368,
+      5,
+      377,
+      1,
+      "STRING"
+    ],
+    [
+      24,
+      8,
+      0,
+      377,
+      2,
+      "VAE"
+    ],
+    [
+      25,
+      377,
+      0,
+      378,
+      0,
+      "IMAGE"
+    ],
+    [
+      26,
+      377,
+      1,
+      378,
+      1,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "1. 素材規劃（Material Planner）",
+      "bounding": [
+        60,
+        -60,
+        1740,
+        1000
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "2. 模型與取樣設定",
+      "bounding": [
+        1850,
+        -60,
+        780,
+        620
+      ],
+      "color": "#88a",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "3. Clip Bin Tree / Deck（續寫模式、分支、評分）",
+      "bounding": [
+        1850,
+        590,
+        1220,
+        800
+      ],
+      "color": "#a1309b",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "4. Director 分支生成核心（Tela／SelfLift）",
+      "bounding": [
+        3080,
+        180,
+        570,
+        620
+      ],
+      "color": "#b58b2a",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "5. 解碼、單段存檔與 Clip Bin 歸檔",
+      "bounding": [
+        3650,
+        -160,
+        1150,
+        1020
+      ],
+      "color": "#2a7f62",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "6. 整鏈無縫匯出（由 Tree 的「🎬 僅匯出」觸發）",
+      "bounding": [
+        3650,
+        900,
+        1200,
+        520
+      ],
+      "color": "#555555",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "500": 0
+  }
+}
