@@ -153,3 +153,5 @@ docker restart ComfyUI-Nvidia-Docker
 ## License
 
 本專案以 [GNU General Public License v3.0](LICENSE) 釋出。TimelineDirector、PrefixStream、VideoHelperSuite 為各自作者的獨立專案，請依其原始授權使用。
+
+第三方專案、授權與致謝詳見 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
