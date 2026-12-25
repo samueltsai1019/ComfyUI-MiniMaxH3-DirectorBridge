@@ -17,14 +17,14 @@ class ProjectDeleteTests(unittest.TestCase):
     def test_deletes_validated_project_and_reports_remaining(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = pathlib.Path(tmp) / "minimax_h3_bins"
-            victim = base / "EP3_ShotPlanner_TEST"
+            victim = base / "Sample_Project"
             (victim / "clip_1").mkdir(parents=True)
             (victim / "clip_1" / "latent.safetensors").write_bytes(b"x")
             other = base / "Default_Project"
             other.mkdir()
             fake_paths = types.SimpleNamespace(get_output_directory=lambda: tmp)
             with mock.patch.dict(sys.modules, {"folder_paths": fake_paths}):
-                result = routes.delete_clip_bin_project("EP3_ShotPlanner_TEST")
+                result = routes.delete_clip_bin_project("Sample_Project")
             self.assertTrue(result["success"])
             self.assertEqual(result["remaining_projects"], ["Default_Project"])
             self.assertEqual(result["default_project"], "Default_Project")
