@@ -9,14 +9,29 @@ without a ComfyUI installation.
 from __future__ import annotations
 
 import copy
+import hashlib
 import importlib
 import logging
 import os
 import sys
+import tempfile
+import uuid
 from typing import Any, Dict, Optional, Tuple
 
 LOGGER = logging.getLogger("H3DirectorBridge")
 DIRECTOR_DIR_NAME = "ComfyUI-MiniMaxH3-TimelineDirector"
+
+# TimelineDirector's SelfLift returns its native low-resolution prediction under
+# this key.  The old all-in-one Director passes each sampled latent straight to
+# the next segment, so the low-resolution carry is preserved.  Clip Bin stores
+# only the high-resolution video/audio tensors, so DirectorBridge keeps the
+# carry in a tiny side cache keyed by a content fingerprint of the archived
+# latent.  When Tree Picker reloads the parent latent we attach the carry back
+# before calling SelfLift, matching the old Director's continuation state.
+SELFLIFT_LOW_CARRY_KEY = "selflift_low_resolution_carry"
+CARRY_CACHE_DIR_NAME = "h3_director_bridge_carry"
+MAX_CARRY_CACHE_FILES = 128
+ALLOW_MISSING_CARRY_ENV = "H3_BRIDGE_ALLOW_MISSING_LOW_RES_CARRY"
 
 
 class AnyType(str):
@@ -273,6 +288,176 @@ def _snap_overlap(overlap_frames: int, finite_module: Any) -> int:
     return snapped
 
 
+def _video_tensor_from_latent(latent: Any) -> Any:
+    """Return the 5D video tensor from a ComfyUI / NestedTensor latent."""
+
+    if not isinstance(latent, dict):
+        return None
+    samples = latent.get("samples")
+    if samples is None:
+        return None
+    if hasattr(samples, "unbind"):
+        try:
+            parts = list(samples.unbind())
+        except Exception:
+            parts = []
+    elif hasattr(samples, "tensors"):
+        parts = list(samples.tensors)
+    elif isinstance(samples, (list, tuple)):
+        parts = list(samples)
+    else:
+        parts = [samples]
+    for part in parts:
+        if getattr(part, "ndim", None) == 5:
+            return part
+    return None
+
+
+def _latent_content_fingerprint(latent: Any) -> Optional[str]:
+    """Stable SHA-256 fingerprint of the high-resolution video latent values.
+
+    Clip Bin's safetensors round-trip preserves tensor values and dtype, so
+    the archived parent latent produces the same fingerprint as the sampled
+    latent originally returned by SelfLift.
+    """
+
+    try:
+        import torch
+
+        video = _video_tensor_from_latent(latent)
+        if video is None or not torch.is_tensor(video):
+            return None
+        tensor = video.detach().to(device="cpu", dtype=torch.float32).contiguous()
+        digest = hashlib.sha256()
+        digest.update(repr(tuple(int(v) for v in tensor.shape)).encode("ascii"))
+        digest.update(tensor.numpy().tobytes())
+        return digest.hexdigest()
+    except Exception:
+        return None
+
+
+def _carry_cache_dir() -> str:
+    """Persistent per-server cache directory.
+
+    Prefer ComfyUI's user directory (e.g. /basedir/user inside the Unraid
+    container) because it survives browser reloads, ComfyUI restarts and
+    container/image restarts.  Fall back to the temp directory only when the
+    user directory is unavailable.
+    """
+
+    root = None
+    try:
+        import folder_paths
+
+        get_user = getattr(folder_paths, "get_user_directory", None)
+        if callable(get_user):
+            root = get_user()
+    except Exception:
+        root = None
+    if not root:
+        try:
+            import folder_paths
+
+            root = folder_paths.get_temp_directory()
+        except Exception:
+            root = tempfile.gettempdir()
+    path = os.path.join(root, CARRY_CACHE_DIR_NAME)
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
+def _prune_carry_cache(directory: str) -> None:
+    try:
+        entries = [
+            os.path.join(directory, name)
+            for name in os.listdir(directory)
+            if name.endswith(".pt")
+        ]
+        if len(entries) <= MAX_CARRY_CACHE_FILES:
+            return
+        entries.sort(key=lambda path: os.path.getmtime(path), reverse=True)
+        for stale in entries[MAX_CARRY_CACHE_FILES:]:
+            try:
+                os.remove(stale)
+            except OSError:
+                pass
+    except OSError:
+        pass
+
+
+def _save_selflift_low_carry(latent: Any) -> Optional[str]:
+    """Persist the SelfLift low-resolution carry returned by a sampled latent."""
+
+    if not isinstance(latent, dict) or latent.get(SELFLIFT_LOW_CARRY_KEY) is None:
+        return None
+    fingerprint = _latent_content_fingerprint(latent)
+    if not fingerprint:
+        return None
+    try:
+        import torch
+
+        directory = _carry_cache_dir()
+        target = os.path.join(directory, fingerprint + ".pt")
+        if not os.path.isfile(target):
+            temporary = os.path.join(directory, f".{fingerprint}.{uuid.uuid4().hex}.tmp")
+            carry = latent[SELFLIFT_LOW_CARRY_KEY]
+            if torch.is_tensor(carry):
+                carry = carry.detach().to(device="cpu", dtype=torch.float32).contiguous()
+            torch.save(carry, temporary)
+            os.replace(temporary, target)
+            _prune_carry_cache(directory)
+            LOGGER.info(
+                "[H3 Director Bridge] Cached SelfLift low-res carry -> %s", target
+            )
+        return fingerprint
+    except Exception as exc:
+        LOGGER.warning("H3 Director Bridge: could not cache SelfLift low-res carry: %s", exc)
+        return None
+
+
+def _load_selflift_low_carry(latent: Any) -> Any:
+    """Load the cached SelfLift low-resolution carry for an archived parent."""
+
+    fingerprint = _latent_content_fingerprint(latent)
+    if not fingerprint:
+        return None
+    try:
+        import torch
+
+        path = os.path.join(_carry_cache_dir(), fingerprint + ".pt")
+        if not os.path.isfile(path):
+            return None
+        try:
+            carry = torch.load(path, map_location="cpu", weights_only=True)
+        except TypeError:
+            carry = torch.load(path, map_location="cpu")
+        if torch.is_tensor(carry) and carry.ndim == 5:
+            # Mark as recently used so an active parent is not evicted before
+            # stale branches.
+            try:
+                os.utime(path, None)
+            except OSError:
+                pass
+            LOGGER.info(
+                "[H3 Director Bridge] Restored SelfLift low-res carry <- %s", path
+            )
+            return carry
+    except Exception as exc:
+        LOGGER.warning("H3 Director Bridge: could not restore SelfLift low-res carry: %s", exc)
+    return None
+
+
+def _parent_was_selflift_two_pass(context_latent: Any) -> bool:
+    """Whether the archived parent reports a SelfLift/Pass-2 high-res latent."""
+
+    if not isinstance(context_latent, dict):
+        return False
+    source = context_latent.get("minimax_clip_source")
+    if isinstance(source, dict) and source.get("has_pass2"):
+        return True
+    return False
+
+
 class MiniMaxH3BranchShotSampler:
     """Encode, continue and sample one Material Planner shot.
 
@@ -369,6 +554,7 @@ class MiniMaxH3BranchShotSampler:
         selected_plan, extracted_prompt = select_plan_and_prompt(
             plan, plan_module, finite_module
         )
+        current_two_pass = bool((selected_plan.get("timeline") or {}).get("secondPass"))
         prompt = (prompt_override or "").strip() or extracted_prompt
         if not prompt:
             raise ValueError(
@@ -386,10 +572,44 @@ class MiniMaxH3BranchShotSampler:
         )
 
         has_parent = context_latent is not None
+        carry_state = "not-needed"
         if has_parent:
             overlap = _snap_overlap(overlap_frames, finite_module)
             virtual_iteration = 1
             previous_latent = context_latent
+            if isinstance(context_latent, dict) and SELFLIFT_LOW_CARRY_KEY not in context_latent:
+                restored_carry = _load_selflift_low_carry(context_latent)
+                if restored_carry is not None:
+                    # Match the old all-in-one TimelineDirector path, which
+                    # forwarded the previous SelfLift sampled latent directly.
+                    previous_latent = dict(context_latent)
+                    previous_latent[SELFLIFT_LOW_CARRY_KEY] = restored_carry
+                    carry_state = "restored"
+                else:
+                    parent_two_pass = _parent_was_selflift_two_pass(context_latent)
+                    if current_two_pass and parent_two_pass:
+                        if os.environ.get(ALLOW_MISSING_CARRY_ENV, "").strip() == "1":
+                            carry_state = "miss-allowed"
+                            LOGGER.warning(
+                                "[H3 Director Bridge] SelfLift low-res carry cache is missing for a "
+                                "two-pass parent; continuing in degraded mode because %s=1.",
+                                ALLOW_MISSING_CARRY_ENV,
+                            )
+                        else:
+                            raise RuntimeError(
+                                "H3 Director Bridge: the parent clip was generated with SelfLift "
+                                "two-pass, but its low-resolution carry is not in the cache. "
+                                "Continuing without it would change the low-resolution sampling "
+                                "path and can cause colour/exposure drift. Regenerate the parent "
+                                "clip once with this Bridge version so the carry is cached, then "
+                                "retry this shot. Cache directory: %s. Advanced override: set %s=1 "
+                                "to allow a degraded run."
+                                % (_carry_cache_dir(), ALLOW_MISSING_CARRY_ENV)
+                            )
+                    else:
+                        carry_state = "miss"
+            elif isinstance(context_latent, dict):
+                carry_state = "inline"
         else:
             overlap = 0
             virtual_iteration = 0
@@ -419,7 +639,7 @@ class MiniMaxH3BranchShotSampler:
             )
 
         timeline = selected_plan.get("timeline") or {}
-        use_two_pass = bool(timeline.get("secondPass"))
+        use_two_pass = current_two_pass
         if use_two_pass:
             steps = int(finite_module.drift_control_step_count(sigmas))
             settings = finite_module._selflift_settings(
@@ -458,6 +678,9 @@ class MiniMaxH3BranchShotSampler:
             )
 
         output = dict(sampled)
+        cached_carry = _save_selflift_low_carry(output)
+        if not has_parent:
+            carry_state = "cached" if cached_carry else "none"
         if has_parent:
             output["minimax_prefix_frames"] = int(actual_overlap)
             # Keep the selected path explicit for PrefixStream's overlap helpers.
@@ -469,7 +692,7 @@ class MiniMaxH3BranchShotSampler:
         mode = "continued" if has_parent else "fresh-root"
         status = (
             "mode=%s | backend=%s | requested_overlap=%d | actual_overlap=%d | "
-            "prefix_frames=%d | audio_policy=%s"
+            "prefix_frames=%d | audio_policy=%s | low_res_carry=%s"
             % (
                 mode,
                 backend,
@@ -477,6 +700,7 @@ class MiniMaxH3BranchShotSampler:
                 int(actual_overlap) if has_parent else 0,
                 int(output["minimax_prefix_frames"]),
                 fixed_audio_policy or "continue/soft",
+                carry_state,
             )
         )
         LOGGER.info("[H3 Director Bridge] %s", status)

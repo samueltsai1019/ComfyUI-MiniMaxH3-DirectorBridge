@@ -74,6 +74,12 @@ docker restart ComfyUI-Nvidia-Docker
 
 ## Changelog
 
+### v0.4.9
+
+- **Added**：跨單段生成保存 SelfLift low-resolution carry，從 Clip Bin 載入父段後自動還原，讓獨立重抽保有與原始導演台一致的續接狀態。
+- **Added**：低解析 carry 快取狀態日誌（`cached`／`restored`／`miss`）。
+- **Changed**：二採父段缺少必要 carry 快取時改為明確中止，避免默默以降級路徑生成；可用環境變數 `H3_BRIDGE_ALLOW_MISSING_LOW_RES_CARRY=1` 明確允許降級。
+
 ### v0.4.8
 
 - **Public release**：加入 GPL-3.0 授權與公開版文件。

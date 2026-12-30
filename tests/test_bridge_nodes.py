@@ -1,5 +1,6 @@
 import copy
 import importlib.util
+import os
 import pathlib
 import unittest
 from unittest import mock
@@ -263,6 +264,67 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(latent["h3_bridge_parent_overlap_frames"], 39)
         self.assertIn("mode=continued", status)
         self.assertIn("actual_overlap=39", status)
+        self.assertIn("low_res_carry=miss", status)
+
+    def test_parent_restores_cached_selflift_low_resolution_carry(self):
+        parent = {"samples": "ARCHIVED_PARENT_LATENT"}
+        carry = {"samples": "LOW_RES_CARRY"}
+        with mock.patch.object(
+            bridge, "_load_selflift_low_carry", return_value=carry
+        ) as load_carry, mock.patch.object(
+            bridge, "_save_selflift_low_carry", return_value=None
+        ):
+            latent, _, status = self._run(context_latent=parent)
+        load_carry.assert_called_once_with(parent)
+        forwarded = FakeRoot.continuation_calls[0]["previous_latent"]
+        self.assertIsNot(forwarded, parent)
+        self.assertIs(forwarded["samples"], parent["samples"])
+        self.assertIs(
+            forwarded[bridge.SELFLIFT_LOW_CARRY_KEY], carry
+        )
+        self.assertNotIn(bridge.SELFLIFT_LOW_CARRY_KEY, parent)
+        self.assertIn("low_res_carry=restored", status)
+
+    def test_sampled_low_resolution_carry_is_cached_for_next_shot(self):
+        plan = material_plan(second_pass=True)
+        with mock.patch.object(
+            bridge, "_save_selflift_low_carry", return_value="fingerprint"
+        ) as save_carry:
+            latent, _, status = self._run(plan=plan)
+        save_carry.assert_called_once()
+        self.assertEqual(save_carry.call_args.args[0]["samples"], "TWO_STAGE_LATENT")
+        self.assertIn("low_res_carry=cached", status)
+
+    def test_missing_carry_for_two_pass_parent_fails_fast(self):
+        plan = material_plan(second_pass=True)
+        parent = {
+            "samples": "ARCHIVED_PARENT_LATENT",
+            "minimax_clip_source": {"has_pass2": True},
+        }
+        with mock.patch.object(
+            bridge, "_load_selflift_low_carry", return_value=None
+        ), mock.patch.object(bridge, "_save_selflift_low_carry", return_value=None), mock.patch.dict(
+            os.environ, {}, clear=False
+        ) as env:
+            env.pop(bridge.ALLOW_MISSING_CARRY_ENV, None)
+            with self.assertRaisesRegex(RuntimeError, "low-resolution carry is not in the cache"):
+                self._run(plan=plan, context_latent=parent)
+        self.assertEqual(FakeRoot.selflift_calls, [])
+        self.assertEqual(FakeRoot.internal_calls, [])
+
+    def test_missing_carry_can_be_allowed_explicitly(self):
+        plan = material_plan(second_pass=True)
+        parent = {
+            "samples": "ARCHIVED_PARENT_LATENT",
+            "minimax_clip_source": {"has_pass2": True},
+        }
+        with mock.patch.object(
+            bridge, "_load_selflift_low_carry", return_value=None
+        ), mock.patch.object(bridge, "_save_selflift_low_carry", return_value=None), mock.patch.dict(
+            os.environ, {bridge.ALLOW_MISSING_CARRY_ENV: "1"}, clear=False
+        ):
+            _, _, status = self._run(plan=plan, context_latent=parent)
+        self.assertIn("low_res_carry=miss-allowed", status)
 
     def test_overlap_snaps_to_h3_grid(self):
         latent, _, _ = self._run(context_latent={"samples": "P"}, overlap_frames=50)
